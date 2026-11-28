@@ -30,7 +30,11 @@ Revert the remediation commits through a reviewed PR. No schema migration is pla
 
 Outstanding release checks
 
-- The existing Worker suite fails during collection because the installed Workers test runtime cannot load cloudflare-internal:email.
-- Repository-wide Pint reports inherited style debt outside the remediation scope. The changed-file gate is independent.
+- Worker test runtime remediation completed. The harness uses @cloudflare/vitest-plugin 1.10, Vitest 4.1, compatible Workers types and Node 24. The application remains on agents 0.22.0. The regenerated lockfile is installed using npm ci. Typecheck and all six Worker tests pass.
+- Active-application PHP style normalization completed. The repository-wide Pint check passes. Generated bootstrap/cache files are excluded through pint.json. Existing application source and test assertions remain covered by the backend and frontend suites.
 - Real Meilisearch indexing, durable Redis worker execution, malware-positive detection and cloud storage remain outside the completed runtime coverage.
 - Trusted console jobs and explicit platform administrator access retain their existing behavior. Scoped authenticated model writes are covered. Bulk SQL writes require caller-level authorization.
+
+## CI stabilization evidence
+
+Code commit 8fb5381239badba586ca6ce28a2d221a8ec9905d passed both standard CI jobs in run 46196866917. All six Worker tests and typecheck passed. Three frontend contract tests passed locally against the formatted files. Full service-backed verification is recorded in run 46196866903. Credential rotation and staging integration dependencies listed above remain pending.
