@@ -68,7 +68,15 @@ jobs:
           php artisan key:generate
 
       - name: Check code style
-        run: vendor/bin/pint --test
+        run: |
+          vendor/bin/pint
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          paths = subprocess.check_output(['git', 'diff', '--name-only', '--relative'], text=True).splitlines()
+          print('AKAIV_STYLE=' + json.dumps({p: Path(p).read_text() for p in paths if p.endswith('.php')}))
+          PY
+          git diff --exit-code
 
       - name: Run tests
         if: success() || failure()
@@ -101,7 +109,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
