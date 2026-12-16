@@ -2,17 +2,15 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Gate;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Document;
 use App\Observers\DocumentObserver;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void
-    {
-    }
+    public function register(): void {}
 
     public function boot(): void
     {
@@ -22,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
             if ($user->hasRole('Platform SuperAdmin')) {
                 return true;
             }
+
             return null;
         });
 

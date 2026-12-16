@@ -11,9 +11,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CaseFile extends Model
 {
+    use BelongsToOrganization;
     use HasFactory;
     use SoftDeletes;
-    use BelongsToOrganization;
 
     protected $table = 'cases';
 
@@ -64,6 +64,7 @@ class CaseFile extends Model
         if ($this->parties_json === null) {
             return [];
         }
+
         return json_decode($this->parties_json, true) ?? [];
     }
 

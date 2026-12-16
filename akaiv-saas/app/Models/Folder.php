@@ -11,9 +11,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Folder extends Model
 {
+    use BelongsToOrganization;
     use HasFactory;
     use SoftDeletes;
-    use BelongsToOrganization;
 
     protected $fillable = [
         'organization_id',
@@ -73,6 +73,7 @@ class Folder extends Model
             array_unshift($segments, $current->name);
             $current = $current->parent;
         }
+
         return $segments;
     }
 }
